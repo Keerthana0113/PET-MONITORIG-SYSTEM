@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SAVE PET{% endblock %}</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head><body>
+<div class="topline">🐾 A safer, healthier and happier life for every pet</div>
+<nav class="nav"><a class="brand" href="{{url_for('home')}}"><span class="brandmark">SP</span><span>SAVE <b>PET</b><small>SMART PET CARE</small></span></a>
+<button class="menu-toggle" onclick="document.querySelector('.navlinks').classList.toggle('show')">☰</button>
+<div class="navlinks"><a href="{{url_for('home')}}#features">Features</a><a href="{{url_for('home')}}#how">How it works</a><a href="{{url_for('contact')}}">Contact</a>
+{% if role=='owner' %}<a href="{{url_for('dashboard')}}">My Dashboard</a><span class="navuser">Hi, {{account_name}}</span><a class="navpill" href="{{url_for('logout')}}">Logout</a>
+{% elif role=='admin' %}<a href="{{url_for('admin_dashboard')}}">Admin Dashboard</a><a href="{{url_for('admin_messages')}}">Messages</a><span class="navuser">Admin: {{account_name}}</span><a class="navpill" href="{{url_for('logout')}}">Logout</a>
+{% else %}<a href="{{url_for('owner_login')}}">Owner Login</a><a href="{{url_for('admin_login')}}">Admin Login</a><a class="navpill" href="{{url_for('register')}}">Register</a>{% endif %}</div></nav>
+<main>{% with msgs=get_flashed_messages(with_categories=true) %}{% if msgs %}<div class="toast-stack" aria-live="polite">{% for cat,msg in msgs %}<div class="toast {{cat}}"><span>{{'✓' if cat=='success' else '!'}}</span>{{msg}}<button type="button" aria-label="Dismiss" onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer><div class="footergrid"><div><a class="brand footerbrand" href="{{url_for('home')}}"><span class="brandmark">SP</span><span>SAVE <b>PET</b><small>SMART PET CARE</small></span></a><p>One place for pet identity, safety and healthcare records.</p></div>
+<div><h4>Explore</h4><a href="{{url_for('home')}}#features">Features</a><a href="{{url_for('home')}}#how">How it works</a><a href="{{url_for('contact')}}">Contact us</a></div>
+<div><h4>Account</h4><a href="{{url_for('owner_login')}}">Owner Login</a><a href="{{url_for('admin_login')}}">Admin Login</a><a href="{{url_for('register')}}">Register</a><a href="{{url_for('forgot_password')}}">Recover password</a></div>
+<div><h4>Get in touch</h4><p>Questions or feedback? Send us a message.</p>{% if contact_phone %}<a class="contactcall" href="tel:{{contact_phone}}">☎ Call {{contact_phone}}</a>{% else %}<span class="footerhint">Contact number can be configured by the project owner.</span>{% endif %}<a class="contactcall" href="{{url_for('contact')}}">✉ Contact form</a></div></div>
+<div class="copyright">© {{current_year}} SAVE PET · Built for responsible pet care <span>Privacy · Safety · Care</span></div></footer><script>document.querySelectorAll('.toast').forEach(t=>setTimeout(()=>{if(t.isConnected)t.remove()},5000));</script></body></html>

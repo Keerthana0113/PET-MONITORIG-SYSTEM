@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="publicpet">
+  <span class="eyebrow">SAVE PET · LOST PET IDENTIFICATION</span>
+  <div class="publicavatar">
+    {% if pet.photo_url %}<img src="{{pet.photo_url}}" alt="{{pet.name}}">{% else %}🐶{% endif %}
+  </div>
+  <h1>{{pet.name}}</h1>
+  <p class="muted">{{pet.breed or pet.species}} · {{age or 'Age not available'}}</p>
+
+  <div class="publicdetails">
+    {% for k,v in [('Species',pet.species),('Breed',pet.breed),('Date of birth',pet.dob),('Age',age),('Gender',pet.gender),('Weight',pet.weight),('Medical notes',pet.medical_notes)] %}
+      <p><b>{{k}}:</b> {{v or 'Not listed'}}</p>
+    {% endfor %}
+  </div>
+
+  <section class="whitepanel">
+    <h2>Vaccination records</h2>
+    {% if vaccines %}
+      <div class="tablewrap">
+        <table>
+          <tr><th>Vaccine</th><th>Date given</th><th>Next due</th></tr>
+          {% for v in vaccines %}
+            <tr><td>{{v.vaccine}}</td><td>{{v.given_date or 'Not listed'}}</td><td>{{v.due_date or 'Not listed'}}</td></tr>
+          {% endfor %}
+        </table>
+      </div>
+    {% else %}
+      <p>No vaccination records have been added yet.</p>
+    {% endif %}
+  </section>
+
+  <div class="callowner">
+    <h2>Have you found this pet?</h2>
+    <p>Please contact the registered owner.</p>
+    {% if pet.owner_phone %}
+      <a class="btn primary" href="tel:{{pet.owner_phone}}">☎ Call {{pet.owner_name}}</a>
+      <p class="muted">{{pet.owner_phone}}</p>
+    {% else %}
+      <p>Owner contact number is not available.</p>
+    {% endif %}
+  </div>
+  <p class="smalltext muted">This page is public so someone who finds the pet can identify it and contact its owner. Do not add sensitive personal or medical information here.</p>
+</section>
+{% endblock %}

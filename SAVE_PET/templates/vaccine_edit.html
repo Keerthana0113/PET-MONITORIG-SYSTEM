@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Edit vaccination · SAVE PET{% endblock %}{% block content %}
+<section class="authsolo formcard"><span class="eyebrow">PET HEALTH RECORD</span><h1>Edit vaccination</h1><p class="muted">Update the vaccination details for {{pet.name}}.</p>
+<form method="post">
+<label>Vaccine name<input name="vaccine" value="{{vaccine.vaccine}}" required></label>
+<label>Date given<input type="date" name="given_date" value="{{vaccine.given_date}}"></label>
+<label>Next due date<input type="date" name="due_date" value="{{vaccine.due_date}}" required></label>
+<label>Notes<textarea name="notes">{{vaccine.notes}}</textarea></label>
+<button class="btn primary fullbtn">Save vaccination changes</button>
+<a class="btn secondary fullbtn" href="{{url_for('pet_detail',pid=pet.id)}}">Cancel</a>
+</form></section>{% endblock %}

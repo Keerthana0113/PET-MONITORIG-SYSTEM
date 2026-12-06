@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{% if mode=='register' %}Owner registration{% elif mode=='admin_login' %}Admin login{% else %}Owner login{% endif %} · SAVE PET{% endblock %}
+{% block content %}
+<section class="authwrap"><div class="authaside"><span class="eyebrow">WELCOME TO SAVE PET</span>
+<h1>{% if mode=='register' %}A safer start for every paw.{% elif mode=='admin_login' %}Administrator access.{% else %}Welcome back, pet parent.{% endif %}</h1>
+<p>{% if mode=='admin_login' %}Secure access for the six designated SAVE PET administrators.{% else %}Pet identity, care records and safety tools — together in one friendly space.{% endif %}</p><div class="authpaw">🐾</div></div>
+<div class="formcard"><h2>{% if mode=='register' %}Create owner account{% elif mode=='admin_login' %}Admin login{% else %}Owner login{% endif %}</h2>
+<p class="muted">{% if mode=='admin_login' %}Use your assigned administrator username and password.{% elif mode=='owner_login' %}Sign in with your registered email and password.{% else %}Register as a pet owner. Admin accounts cannot be created here.{% endif %}</p>
+<form method="post">
+{% if mode=='register' %}
+<label>Full name<input name="name" required autocomplete="name"></label><label>Phone number<input name="phone" required autocomplete="tel"></label><label>Email address<input type="email" name="email" required autocomplete="email"></label><label>Password<input type="password" name="password" minlength="6" required autocomplete="new-password"></label><button class="btn primary fullbtn">Create owner account</button>
+{% elif mode=='admin_login' %}
+<label>Admin username<input name="username" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="btn primary fullbtn">Admin login</button>
+{% else %}
+<label>Email address<input type="email" name="email" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="btn primary fullbtn">Owner login</button>
+{% endif %}</form>
+{% if mode=='owner_login' %}<p><a href="{{url_for('forgot_password')}}">Forgot password? Use recovery code</a></p><p class="muted smalltext">Are you an administrator? <a href="{{url_for('admin_login')}}">Go to Admin Login</a>.</p><p class="muted">New owner? <a href="{{url_for('register')}}">Create an account</a>.</p>
+{% elif mode=='admin_login' %}<p class="muted smalltext">Owner account? <a href="{{url_for('owner_login')}}">Go to Owner Login</a>.</p>
+{% else %}<p class="muted">Already registered? <a href="{{url_for('owner_login')}}">Owner Login</a>.</p>{% endif %}</div></section>
+{% endblock %}

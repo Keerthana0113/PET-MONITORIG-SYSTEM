@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Choose login · SAVE PET{% endblock %}
+{% block content %}
+<section class="login-choice"><span class="eyebrow">SECURE ACCOUNT ACCESS</span><h1>Welcome to SAVE PET</h1><p class="muted">Choose the correct login to continue.</p>
+<div class="choice-grid">
+<article class="choice-card"><div class="choice-icon">🐾</div><h2>Owner Login</h2><p>Manage your own pets, QR identities, vaccination records and reminders.</p><a class="btn primary" href="{{url_for('owner_login')}}">Owner Login</a><p class="smalltext muted">New pet owner? <a href="{{url_for('register')}}">Register here</a>.</p></article>
+<article class="choice-card"><div class="choice-icon">🛡️</div><h2>Admin Login</h2><p>Authorised administrators can view and manage all registered owners and pets.</p><a class="btn secondary" href="{{url_for('admin_login')}}">Admin Login</a><p class="smalltext muted">Admin accounts are provisioned securely; public admin registration is disabled.</p></article>
+</div></section>
+{% endblock %}

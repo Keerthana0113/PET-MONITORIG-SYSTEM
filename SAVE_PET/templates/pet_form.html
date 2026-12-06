@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<section class="formcard formwide"><a class="back" href="{{url_for('admin_dashboard') if role=='admin' else url_for('dashboard')}}">← Back to dashboard</a><span class="eyebrow">PET INFORMATION</span><h1>{{'Update pet profile' if pet else 'Add your pet'}}</h1><form method="post" class="formgrid">
+<label>Pet name *<input name="name" required value="{{pet.name if pet else ''}}"></label><label>Species<select name="species"><option {{'selected' if pet and pet.species=='Dog'}}>Dog</option><option {{'selected' if pet and pet.species=='Cat'}}>Cat</option><option>Other</option></select></label>
+<label>Breed<input name="breed" value="{{pet.breed if pet else ''}}"></label><label>Date of birth<input type="date" name="dob" value="{{pet.dob if pet else ''}}"></label>
+<label>Gender<select name="gender"><option value="">Select</option><option>Male</option><option>Female</option></select></label><label>Weight<input name="weight" placeholder="e.g. 12 kg" value="{{pet.weight if pet else ''}}"></label>
+<label class="span2">Pet photo URL<input name="photo_url" value="{{pet.photo_url if pet else ''}}" placeholder="Optional image URL"></label>
+<label class="span2">Previous owner (optional)<input name="previous_owner" value="{{pet.previous_owner if pet else ''}}"></label>
+<label class="span2">Medical notes<textarea name="medical_notes">{{pet.medical_notes if pet else ''}}</textarea></label><div class="span2"><button class="btn primary">Save pet details</button></div></form></section>{% endblock %}
